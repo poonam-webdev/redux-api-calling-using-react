@@ -1,16 +1,85 @@
-# React + Vite
+# Media Search
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React media discovery app for searching photos, videos, and GIFs from multiple public media APIs. Save results to a personal collection that persists in the browser.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Search across photos, videos, and GIFs
+- Switch media types with tabs
+- Preview results in a responsive grid
+- Save and remove media from a personal collection
+- Persist the collection with `localStorage`
+- Toast notifications for collection actions
+- Client-side routing for search and collection pages
 
-## React Compiler
+## Built With
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- Vite
+- Redux Toolkit and React Redux
+- React Router
+- Tailwind CSS
+- Axios
+- React Toastify
 
-## Expanding the ESLint configuration
+## APIs
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The app uses these services:
+
+- [Unsplash](https://unsplash.com/developers) for photos
+- [Pexels](https://www.pexels.com/api/) for videos
+- [GIPHY](https://developers.giphy.com/) for GIFs
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18 or later
+- API keys for Unsplash, Pexels, and GIPHY
+
+### Installation
+
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+cd first-redux-app
+npm install
+```
+
+Create a `.env` file in the project root:
+
+```env
+VITE_UNSPLASH_KEY=your_unsplash_access_key
+VITE_PEXELS_KEY=your_pexels_api_key
+VITE_GIPHY_KEY=your_giphy_api_key
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL shown in the terminal.
+
+## Available Scripts
+
+```bash
+npm run dev       # Start the development server
+npm run build     # Create a production build
+npm run preview   # Preview the production build
+npm run lint      # Run ESLint
+```
+
+## Project Structure
+
+```text
+src/
+├── api/                 # API requests for photos, videos, and GIFs
+├── components/         # Reusable UI components
+├── pages/               # Home and collection pages
+├── redux/
+│   ├── features/        # Search and collection slices
+│   └── store.js         # Redux store configuration
+├── App.jsx              # Routes and application shell
+└── main.jsx             # React entry point
+```
